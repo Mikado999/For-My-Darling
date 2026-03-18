@@ -444,23 +444,36 @@
     });
 
     // Language switching
-    document.getElementById('lang-en').addEventListener('click', () => {
-      window.elementSdk.setConfig({ language: 'en' });
-      document.getElementById('lang-en').style.background = 'rgba(244,114,136,0.2)';
-      document.getElementById('lang-en').style.color = '#f8d0d8';
-      document.getElementById('lang-es').style.background = 'transparent';
-      document.getElementById('lang-es').style.color = '#a08090';
-    });
+    function setLanguage(lang) {
+      defaultConfig.language = lang;
+      if (window.elementSdk && window.elementSdk.setConfig) {
+        window.elementSdk.setConfig({ language: lang });
+      }
+      applyConfig(defaultConfig);
+      
+      const enBtn = document.getElementById('lang-en');
+      const esBtn = document.getElementById('lang-es');
+      
+      if (lang === 'en') {
+        enBtn.style.background = 'rgba(244,114,136,0.2)';
+        enBtn.style.color = '#f8d0d8';
+        esBtn.style.background = 'transparent';
+        esBtn.style.color = '#a08090';
+      } else {
+        esBtn.style.background = 'rgba(244,114,136,0.2)';
+        esBtn.style.color = '#f8d0d8';
+        enBtn.style.background = 'transparent';
+        enBtn.style.color = '#a08090';
+      }
+    }
 
-    document.getElementById('lang-es').addEventListener('click', () => {
-      window.elementSdk.setConfig({ language: 'es' });
-      document.getElementById('lang-es').style.background = 'rgba(244,114,136,0.2)';
-      document.getElementById('lang-es').style.color = '#f8d0d8';
-      document.getElementById('lang-en').style.background = 'transparent';
-      document.getElementById('lang-en').style.color = '#a08090';
-    });
+    const langEnBtn = document.getElementById('lang-en');
+    const langEsBtn = document.getElementById('lang-es');
+    
+    if (langEnBtn) langEnBtn.addEventListener('click', () => setLanguage('en'));
+    if (langEsBtn) langEsBtn.addEventListener('click', () => setLanguage('es'));
 
     lucide.createIcons();
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de64951d433a4e8',t:'MTc3Mzg1ODM5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de66238b348a576',t:'MTc3Mzg1OTQxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
