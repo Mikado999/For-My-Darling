@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Marc &amp; Nicol</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     @keyframes floatHeart {
       0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.7; }
@@ -34,16 +32,9 @@
       0%, 100% { transform: rotate(-2deg); }
       50% { transform: rotate(2deg); }
     }
-    .float-heart {
-      animation: floatHeart 4s ease-in-out infinite;
-    }
-    .pulse-glow {
-      animation: pulse-glow 2s ease-in-out infinite;
-    }
-    .fade-up {
-      animation: fadeSlideUp 1s ease-out forwards;
-      opacity: 0;
-    }
+    .float-heart { animation: floatHeart 4s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .fade-up { animation: fadeSlideUp 1s ease-out forwards; opacity: 0; }
     .fade-up-d1 { animation-delay: 0.2s; }
     .fade-up-d2 { animation-delay: 0.5s; }
     .fade-up-d3 { animation-delay: 0.8s; }
@@ -58,26 +49,20 @@
       background-clip: text;
       animation: shimmer 4s linear infinite;
     }
-    .sparkle-dot {
-      animation: sparkle 2s ease-in-out infinite;
-    }
-    .sway {
-      animation: gentleSway 6s ease-in-out infinite;
-    }
-    .love-card {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .timeline-line {
-      background: linear-gradient(to bottom, #f47288, #e8a0bf, #f47288);
-    }
+    .sparkle-dot { animation: sparkle 2s ease-in-out infinite; }
+    .sway { animation: gentleSway 6s ease-in-out infinite; }
+    .love-card { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .timeline-line { background: linear-gradient(to bottom, #f47288, #e8a0bf, #f47288); }
+    body { box-sizing: border-box; }
   </style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
  <body class="h-full">
-  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #1a0a14 0%, #2d1028 25%, #1a0a1e 50%, #2a0e24 75%, #1a0a14 100%);"><!-- Floating Hearts Background -->
-   <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index:1;"></div><!-- Sparkles -->
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #1a0a14 0%, #2d1028 25%, #1a0a1e 50%, #2a0e24 75%, #1a0a14 100%);">
+
+   <!-- Floating Hearts Background -->
+   <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index:1;"></div>
+
+   <!-- Sparkles -->
    <div class="fixed inset-0 pointer-events-none" style="z-index:2;">
     <div class="sparkle-dot absolute w-1 h-1 rounded-full bg-pink-300" style="top:10%;left:15%;animation-delay:0s;"></div>
     <div class="sparkle-dot absolute w-1.5 h-1.5 rounded-full bg-rose-200" style="top:20%;left:75%;animation-delay:0.7s;"></div>
@@ -86,55 +71,73 @@
     <div class="sparkle-dot absolute w-1 h-1 rounded-full bg-pink-200" style="top:85%;left:60%;animation-delay:1s;"></div>
     <div class="sparkle-dot absolute w-1 h-1 rounded-full bg-rose-400" style="top:55%;left:35%;animation-delay:1.8s;"></div>
    </div>
-   <div class="relative" style="z-index:5;"><!-- Language Toggle -->
+
+   <div class="relative" style="z-index:5;">
+
+    <!-- Language Toggle -->
     <div class="fixed top-6 right-6 z-50 flex gap-2" style="background: rgba(244,114,136,0.1); backdrop-filter: blur(10px); padding: 0.5rem 0.75rem; border-radius: 0.75rem; border: 1px solid rgba(244,114,136,0.15);">
-     <button id="lang-en" class="px-3 py-1 text-sm font-semibold rounded transition-colors cursor-pointer" style="color: #f8d0d8; background: rgba(244,114,136,0.2);">EN</button> <button id="lang-es" class="px-3 py-1 text-sm font-semibold rounded transition-colors cursor-pointer" style="color: #a08090;">ES</button>
-    </div><!-- Hero Section -->
+     <button id="lang-en" onclick="setLanguage('en')" class="px-3 py-1 text-sm font-semibold rounded transition-colors cursor-pointer" style="color: #f8d0d8; background: rgba(244,114,136,0.2);">EN</button>
+     <button id="lang-es" onclick="setLanguage('es')" class="px-3 py-1 text-sm font-semibold rounded transition-colors cursor-pointer" style="color: #a08090; background: transparent;">ES</button>
+    </div>
+
+    <!-- Hero Section -->
     <section class="flex flex-col items-center justify-center px-6 py-20 md:py-32 text-center">
      <div class="fade-up fade-up-d1 sway mb-6">
-      <svg width="80" height="72" viewbox="0 0 80 72" class="pulse-glow"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" />
+      <svg width="80" height="72" viewBox="0 0 80 72" class="pulse-glow">
+       <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288"/>
       </svg>
      </div>
      <h1 id="hero-title" class="fade-up fade-up-d2 text-5xl md:text-7xl lg:text-8xl font-bold mb-4" style="font-family:'Great Vibes',cursive; color:#f8d0d8;">My Nicol</h1>
      <p id="hero-subtitle" class="fade-up fade-up-d3 shimmer-text text-lg md:text-xl tracking-widest uppercase" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.25em;">A Letter From My Heart</p>
-     <div class="fade-up fade-up-d4 flex items-center gap-3 mt-8"><span class="block w-16 h-px" style="background: linear-gradient(to right, transparent, #f47288);"></span>
-      <svg width="20" height="18" viewbox="0 0 80 72">
-       <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" opacity="0.6" />
-      </svg><span class="block w-16 h-px" style="background: linear-gradient(to left, transparent, #f47288);"></span>
+     <div class="fade-up fade-up-d4 flex items-center gap-3 mt-8">
+      <span class="block w-16 h-px" style="background: linear-gradient(to right, transparent, #f47288);"></span>
+      <svg width="20" height="18" viewBox="0 0 80 72"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" opacity="0.6"/></svg>
+      <span class="block w-16 h-px" style="background: linear-gradient(to left, transparent, #f47288);"></span>
      </div>
-    </section><!-- Love Timeline -->
+    </section>
+
+    <!-- Love Timeline -->
     <section class="max-w-3xl mx-auto px-6 py-12">
      <h2 id="story-heading" class="fade-up fade-up-d3 text-3xl md:text-4xl text-center mb-16 font-bold" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Why I Love You</h2>
-     <div class="relative"><!-- Timeline vertical line -->
-      <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line transform md:-translate-x-1/2"></div><!-- Timeline Item 1 -->
+     <div class="relative">
+      <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line transform md:-translate-x-1/2"></div>
+
+      <!-- Timeline Item 1 -->
       <div class="fade-up fade-up-d3 relative flex flex-col md:flex-row items-start mb-16 md:mb-20">
        <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
-        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);"><span class="inline-block text-xs tracking-widest uppercase mb-2" data-key="timeline1_label" style="color:#f47288; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">✨ The First Moment</span>
-         <h3 class="text-xl font-semibold mb-2" data-key="timeline1_title" style="font-family:'Playfair Display',serif; color:#f8d0d8;">When I Saw You</h3>
-         <p class="text-sm leading-relaxed" data-key="timeline1_desc" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">The moment my eyes found yours, the world stopped. Everything else faded away, and I knew I was looking at my forever.</p>
+        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);">
+         <span id="timeline1_label" class="inline-block text-xs tracking-widest uppercase mb-2" style="color:#f47288; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">✨ The First Moment</span>
+         <h3 id="timeline1_title" class="text-xl font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">When I First Saw You</h3>
+         <p id="timeline1_desc" class="text-sm leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">The moment I saw your face, everything changed. My heart knew before my mind caught up—you are my forever.</p>
         </div>
        </div>
        <div class="absolute left-4 md:left-1/2 top-6 w-5 h-5 rounded-full border-2 transform md:-translate-x-1/2" style="background:#2d1028; border-color:#f47288;">
         <div class="w-2 h-2 rounded-full mx-auto mt-0.5" style="background:#f47288;"></div>
        </div>
-      </div><!-- Timeline Item 2 -->
+      </div>
+
+      <!-- Timeline Item 2 -->
       <div class="fade-up fade-up-d4 relative flex flex-col md:flex-row items-start mb-16 md:mb-20">
        <div class="md:w-1/2 hidden md:block"></div>
        <div class="md:w-1/2 md:pl-12 pl-16">
-        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);"><span class="inline-block text-xs tracking-widest uppercase mb-2" data-key="timeline2_label" style="color:#e8a0bf; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">💕 Every Moment With You</span>
-         <h3 class="text-xl font-semibold mb-2" data-key="timeline2_title" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Late Nights &amp; Dreams</h3>
-         <p class="text-sm leading-relaxed" data-key="timeline2_desc" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">Every hour I spend with you disappears like seconds. When I'm lost in your eyes, talking about everything and nothing, I realize I'm exactly where I belong.</p>
+        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);">
+         <span id="timeline2_label" class="inline-block text-xs tracking-widest uppercase mb-2" style="color:#e8a0bf; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">💕 Every Moment With You</span>
+         <h3 id="timeline2_title" class="text-xl font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Lost in Your Eyes</h3>
+         <p id="timeline2_desc" class="text-sm leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">Hours disappear like minutes when we're together. In your presence, I've found my home, my peace, my everything.</p>
         </div>
        </div>
        <div class="absolute left-4 md:left-1/2 top-6 w-5 h-5 rounded-full border-2 transform md:-translate-x-1/2" style="background:#2d1028; border-color:#e8a0bf;">
         <div class="w-2 h-2 rounded-full mx-auto mt-0.5" style="background:#e8a0bf;"></div>
        </div>
-      </div><!-- Timeline Item 3 -->
+      </div>
+
+      <!-- Timeline Item 3 -->
       <div class="fade-up fade-up-d5 relative flex flex-col md:flex-row items-start mb-16 md:mb-20">
        <div class="md:w-1/2 md:pr-12 md:text-right pl-16 md:pl-0">
-        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);"><span class="inline-block text-xs tracking-widest uppercase mb-2" data-key="timeline3_label" style="color:#f47288; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">🌹 Completely Yours</span>
-         <h3 class="text-xl font-semibold mb-2" data-key="timeline3_title" style="font-family:'Playfair Display',serif; color:#f8d0d8;">My Forever Promise</h3>
-         <p id="story-text" class="text-sm leading-relaxed" data-key="timeline3_desc" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">With you, I've found my home. Through every sunrise and every storm, I choose you — I will always choose you. You are my greatest love story, and I'm honored to be writing it with you.</p>
+        <div class="love-card rounded-2xl p-6 border" style="background: rgba(244,114,136,0.08); border-color: rgba(244,114,136,0.15);">
+         <span id="timeline3_label" class="inline-block text-xs tracking-widest uppercase mb-2" style="color:#f47288; font-family:'Cormorant Garamond',serif; letter-spacing:0.15em;">🌹 Completely Yours</span>
+         <h3 id="timeline3_title" class="text-xl font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">My Forever</h3>
+         <p id="timeline3_desc" class="text-sm leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:15px;">You've changed me in the most beautiful ways. Every day with you is a gift, and I promise to love you endlessly.</p>
         </div>
        </div>
        <div class="absolute left-4 md:left-1/2 top-6 w-5 h-5 rounded-full border-2 transform md:-translate-x-1/2" style="background:#2d1028; border-color:#f47288;">
@@ -142,123 +145,81 @@
        </div>
       </div>
      </div>
-    </section><!-- Promise Section -->
+    </section>
+
+    <!-- Promise Section -->
     <section class="max-w-2xl mx-auto px-6 py-16 text-center">
      <div class="fade-up fade-up-d5 love-card rounded-3xl p-8 md:p-12 border relative overflow-hidden" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.12);">
       <div class="absolute -top-10 -right-10 opacity-10">
-       <svg width="160" height="144" viewbox="0 0 80 72">
-        <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" />
-       </svg>
+       <svg width="160" height="144" viewBox="0 0 80 72"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288"/></svg>
       </div>
       <div class="absolute -bottom-8 -left-8 opacity-10 rotate-12">
-       <svg width="120" height="108" viewbox="0 0 80 72">
-        <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#e8a0bf" />
-       </svg>
+       <svg width="120" height="108" viewBox="0 0 80 72"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#e8a0bf"/></svg>
       </div>
       <div class="relative">
-       <svg width="40" height="36" viewbox="0 0 80 72" class="mx-auto mb-6 pulse-glow">
-        <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" />
+       <svg width="40" height="36" viewBox="0 0 80 72" class="mx-auto mb-6 pulse-glow">
+        <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288"/>
        </svg>
        <h2 id="promise-heading" class="text-2xl md:text-3xl font-bold mb-6" style="font-family:'Playfair Display',serif; color:#f8d0d8;">My Promise to You</h2>
-       <p id="promise-text" class="text-base md:text-lg leading-relaxed italic" style="font-family:'Cormorant Garamond',serif; color:#d4a0b8; font-size:17px;">"Nicol, you are everything I didn't know I was searching for. I promise to love you with all that I am, to stand beside you through every moment, and to choose you in this life and beyond. You are my greatest blessing and my forever home."</p>
+       <p id="promise-text" class="text-base md:text-lg leading-relaxed italic" style="font-family:'Cormorant Garamond',serif; color:#d4a0b8; font-size:17px;">"Nicol, you are the answer to every prayer I never knew I was praying. I promise to cherish you, support you, and love you with every fiber of my being. You are my greatest adventure and my forever home."</p>
        <p class="mt-6 text-sm tracking-widest" style="font-family:'Great Vibes',cursive; color:#f47288; font-size:22px;">— Marc</p>
       </div>
      </div>
-    </section><!-- Reasons Section -->
-    <h2 id="reasons-heading" class="fade-up text-3xl md:text-4xl text-center mb-12 font-bold" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Reasons I Love You</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-     <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="smile" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       🌸
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="max-w-4xl mx-auto px-6 pb-12">
+     <h2 id="reasons-heading" class="fade-up text-3xl md:text-4xl text-center mb-12 font-bold" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Reasons I Love You</h2>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">🌸</div>
+       <h3 id="reason_smile" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Smile</h3>
+       <p id="reason_smile_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">It lights up even my darkest days and makes everything feel possible.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Smile</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">It lights up the darkest moments and makes everything feel right.</p>
-     </div>
-     <div class="fade-up fade-up-d3 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="kindness" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       💫
+      <div class="fade-up fade-up-d3 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">💫</div>
+       <h3 id="reason_kindness" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Heart</h3>
+       <p id="reason_kindness_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">The way you love unconditionally inspires me to be better every single day.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Kindness</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">The way you care for those you love inspires me every single day.</p>
-     </div>
-     <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="strength" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       🦋
+      <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">🦋</div>
+       <h3 id="reason_strength" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Strength</h3>
+       <p id="reason_strength_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">You face life with such grace and courage—it makes me admire you more each day.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Strength</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">You face every challenge with grace, and it makes me fall for you more.</p>
-     </div>
-     <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="laugh" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       🌙
+      <div class="fade-up fade-up-d4 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">🌙</div>
+       <h3 id="reason_laugh" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Laughter</h3>
+       <p id="reason_laugh_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">Your laugh is my favorite sound in the entire world, my greatest happiness.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Laughter</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">The sound of your laugh is my favorite melody in the whole world.</p>
-     </div>
-     <div class="fade-up fade-up-d5 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="passion" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       🔥
+      <div class="fade-up fade-up-d5 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">🔥</div>
+       <h3 id="reason_passion" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Passion</h3>
+       <p id="reason_passion_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">The way you love with your whole heart is breathtaking and inspires everything I do.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Your Passion</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">The way you love with your whole heart — it's the most beautiful thing.</p>
-     </div>
-     <div class="fade-up fade-up-d6 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" data-reason-key="everything" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
-      <div class="text-3xl mb-3">
-       💝
+      <div class="fade-up fade-up-d6 love-card rounded-2xl p-5 border text-center transition-transform duration-300 hover:scale-105" style="background: rgba(244,114,136,0.06); border-color: rgba(244,114,136,0.1);">
+       <div class="text-3xl mb-3">💝</div>
+       <h3 id="reason_everything" class="text-base font-semibold mb-2" style="font-family:'Playfair Display',serif; color:#f8d0d8;">Everything About You</h3>
+       <p id="reason_everything_desc" class="text-xs leading-relaxed" style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">Every little thing—from your quirks to your dreams—makes me fall deeper in love.</p>
       </div>
-      <h3 class="text-base font-semibold mb-2" data-title style="font-family:'Playfair Display',serif; color:#f8d0d8;">Everything</h3>
-      <p class="text-xs leading-relaxed" data-desc style="font-family:'Cormorant Garamond',serif; color:#c9a0b0; font-size:14px;">Every little thing about you, Nicol — that's why I love you endlessly.</p>
      </div>
-    </div><!-- Footer -->
+    </section>
+
+    <!-- Footer -->
     <footer class="text-center py-16 px-6">
-     <div class="flex items-center justify-center gap-3 mb-4"><span class="block w-12 h-px" style="background: linear-gradient(to right, transparent, #f4728860);"></span>
-      <svg width="16" height="14" viewbox="0 0 80 72" class="pulse-glow">
-       <path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" />
-      </svg><span class="block w-12 h-px" style="background: linear-gradient(to left, transparent, #f4728860);"></span>
+     <div class="flex items-center justify-center gap-3 mb-4">
+      <span class="block w-12 h-px" style="background: linear-gradient(to right, transparent, #f4728860);"></span>
+      <svg width="16" height="14" viewBox="0 0 80 72" class="pulse-glow"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288"/></svg>
+      <span class="block w-12 h-px" style="background: linear-gradient(to left, transparent, #f4728860);"></span>
      </div>
      <p id="footer-text" class="text-2xl" style="font-family:'Great Vibes',cursive; color:#f47288;">Forever &amp; Always</p>
-     <p class="text-xs mt-3 tracking-widest uppercase" style="font-family:'Cormorant Garamond',serif; color:#7a4060;" data-key="footer_credit">With Love, Marc ♥</p>
+     <p id="footer-credit" class="text-xs mt-3 tracking-widest uppercase" style="font-family:'Cormorant Garamond',serif; color:#7a4060;">With Love, Marc ♥</p>
     </footer>
+
    </div>
   </div>
+
   <script>
-    // Floating hearts
-    const heartsContainer = document.getElementById('hearts-container');
-    function createFloatingHeart() {
-      const heart = document.createElement('div');
-      const size = Math.random() * 16 + 8;
-      const left = Math.random() * 100;
-      const duration = Math.random() * 4 + 4;
-      const delay = Math.random() * 2;
-      heart.innerHTML = `<svg width="${size}" height="${size * 0.9}" viewBox="0 0 80 72"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" opacity="${Math.random() * 0.3 + 0.1}"/></svg>`;
-      heart.style.cssText = `position:absolute;bottom:-20px;left:${left}%;animation:floatHeart ${duration}s ease-in-out ${delay}s infinite;pointer-events:none;`;
-      heartsContainer.appendChild(heart);
-      if (heartsContainer.children.length > 20) {
-        heartsContainer.removeChild(heartsContainer.firstChild);
-      }
-    }
-    for (let i = 0; i < 12; i++) createFloatingHeart();
-    setInterval(createFloatingHeart, 3000);
-
-    // Element SDK
-    const defaultConfig = {
-      hero_title: 'My Nicol',
-      hero_subtitle: 'A Letter From My Heart',
-      story_heading: 'Why I Love You',
-      story_text: 'With you, I\'ve found my soulmate. Through every sunrise and every storm, I choose you — I will always choose you. You are my greatest love story, and I\'m honored to be writing it with you.',
-      promise_heading: 'My Promise to You',
-      promise_text: '"Nicol, you are everything my heart was searching for. I promise to love you with all that I am, to stand beside you through every moment, and to choose you in this life and beyond. You are my greatest blessing and my forever person."',
-      footer_text: 'Forever & Always',
-      background_color: '#1a0a14',
-      card_color: 'rgba(244,114,136,0.06)',
-      text_color: '#f8d0d8',
-      accent_color: '#f47288',
-      secondary_accent: '#e8a0bf',
-      font_family: 'Playfair Display',
-      font_size: 16,
-      language: 'en'
-    };
-
+    // ── Translations ──────────────────────────────────────────────
     const translations = {
       en: {
         hero_title: 'My Nicol',
@@ -324,136 +285,53 @@
       }
     };
 
-    function applyConfig(config) {
-      const c = { ...defaultConfig, ...config };
-      const lang = translations[c.language] || translations.en;
-
-      document.getElementById('hero-title').textContent = lang.hero_title;
-      document.getElementById('hero-subtitle').textContent = lang.hero_subtitle;
-      document.getElementById('story-heading').textContent = lang.story_heading;
-      document.getElementById('story-text').textContent = lang.timeline3_desc;
-      document.getElementById('promise-heading').textContent = lang.promise_heading;
-      document.getElementById('promise-text').textContent = lang.promise_text;
-      document.getElementById('footer-text').textContent = lang.footer_text;
-      document.getElementById('reasons-heading').textContent = lang.reasons_heading;
-
-      // Update all data-key elements
-      document.querySelectorAll('[data-key]').forEach(el => {
-        const key = el.getAttribute('data-key');
-        if (lang[key]) {
-          el.textContent = lang[key];
-        }
-      });
-
-      // Update reason cards
-      const reasonCards = document.querySelectorAll('[data-reason-key]');
-      reasonCards.forEach(card => {
-        const key = card.getAttribute('data-reason-key');
-        const titleEl = card.querySelector('[data-title]');
-        const descEl = card.querySelector('[data-desc]');
-        if (titleEl) titleEl.textContent = lang[`reason_${key}`];
-        if (descEl) descEl.textContent = lang[`reason_${key}_desc`];
-      });
-
-      // Colors
-      const wrapper = document.getElementById('app-wrapper');
-      wrapper.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${adjustColor(c.background_color, 20)} 25%, ${c.background_color} 50%, ${adjustColor(c.background_color, 15)} 75%, ${c.background_color} 100%)`;
-
-      document.querySelectorAll('.love-card').forEach(card => {
-        card.style.background = c.card_color;
-      });
-
-      document.querySelectorAll('[style*="color:#f8d0d8"], [style*="color: #f8d0d8"]').forEach(el => {
-        if (el.style.color === 'rgb(248, 208, 216)' || el.style.color === '#f8d0d8') {
-          el.style.color = c.text_color;
-        }
-      });
-
-      // Font
-      const headingFont = `${c.font_family}, Playfair Display, serif`;
-      document.querySelectorAll('[style*="Playfair Display"]').forEach(el => {
-        el.style.fontFamily = headingFont;
-      });
-
-      // Font size
-      const base = c.font_size;
-      const heroTitle = document.getElementById('hero-title');
-      heroTitle.style.fontSize = `${base * 3.5}px`;
-      document.getElementById('hero-subtitle').style.fontSize = `${base * 1.15}px`;
-      document.getElementById('story-heading').style.fontSize = `${base * 2}px`;
-      document.getElementById('promise-heading').style.fontSize = `${base * 1.8}px`;
-      document.getElementById('promise-text').style.fontSize = `${base * 1.06}px`;
-    }
-
-    function adjustColor(hex, amount) {
-      let color = hex.replace('#', '');
-      if (color.length === 3) color = color.split('').map(c => c + c).join('');
-      const num = parseInt(color, 16);
-      let r = Math.min(255, ((num >> 16) & 0xFF) + amount);
-      let g = Math.min(255, ((num >> 8) & 0xFF) + amount);
-      let b = Math.min(255, (num & 0xFF) + amount);
-      return `#${(r << 16 | g << 8 | b).toString(16).padStart(6, '0')}`;
-    }
-
-    // Element SDK initialization
-    window.elementSdk.init({
-      defaultConfig,
-      onConfigChange: async (config) => {
-        applyConfig(config);
-      },
-      mapToCapabilities: (config) => {
-        const c = { ...defaultConfig, ...config };
-        return {
-          recolorables: [
-            {
-              get: () => c.background_color,
-              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
-            },
-            {
-              get: () => c.text_color,
-              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
-            },
-            {
-              get: () => c.accent_color,
-              set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
-            }
-          ],
-          borderables: [],
-          fontEditable: {
-            get: () => c.font_family,
-            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
-          },
-          fontSizeable: {
-            get: () => c.font_size,
-            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
-          }
-        };
-      },
-      mapToEditPanelValues: (config) => {
-        const c = { ...defaultConfig, ...config };
-        return new Map([
-          ['hero_title', c.hero_title],
-          ['hero_subtitle', c.hero_subtitle],
-          ['story_heading', c.story_heading],
-          ['story_text', c.story_text],
-          ['promise_heading', c.promise_heading],
-          ['promise_text', c.promise_text],
-          ['footer_text', c.footer_text]
-        ]);
-      }
-    });
-
-    // Language switching
+    // ── Apply language ────────────────────────────────────────────
     function setLanguage(lang) {
-      defaultConfig.language = lang;
-      if (window.elementSdk && window.elementSdk.setConfig) {
-        window.elementSdk.setConfig({ language: lang });
-      }
-      applyConfig(defaultConfig);
-      
+      const t = translations[lang] || translations.en;
+
+      // Map translation keys directly to element IDs
+      const ids = [
+        'hero-title', 'hero_title',
+        'hero-subtitle', 'hero_subtitle',
+        'story-heading', 'story_heading',
+        'timeline1_label', 'timeline1_title', 'timeline1_desc',
+        'timeline2_label', 'timeline2_title', 'timeline2_desc',
+        'timeline3_label', 'timeline3_title', 'timeline3_desc',
+        'promise-heading', 'promise_heading',
+        'promise-text', 'promise_text',
+        'footer-text', 'footer_text',
+        'footer-credit', 'footer_credit',
+        'reasons-heading', 'reasons_heading',
+        'reason_smile', 'reason_smile_desc',
+        'reason_kindness', 'reason_kindness_desc',
+        'reason_strength', 'reason_strength_desc',
+        'reason_laugh', 'reason_laugh_desc',
+        'reason_passion', 'reason_passion_desc',
+        'reason_everything', 'reason_everything_desc'
+      ];
+
+      // IDs with dashes map to underscore keys
+      const idToKey = {
+        'hero-title': 'hero_title',
+        'hero-subtitle': 'hero_subtitle',
+        'story-heading': 'story_heading',
+        'promise-heading': 'promise_heading',
+        'promise-text': 'promise_text',
+        'footer-text': 'footer_text',
+        'footer-credit': 'footer_credit',
+        'reasons-heading': 'reasons_heading'
+      };
+
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const key = idToKey[id] || id;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      // Update button styles
       const enBtn = document.getElementById('lang-en');
       const esBtn = document.getElementById('lang-es');
-      
       if (lang === 'en') {
         enBtn.style.background = 'rgba(244,114,136,0.2)';
         enBtn.style.color = '#f8d0d8';
@@ -467,13 +345,21 @@
       }
     }
 
-    const langEnBtn = document.getElementById('lang-en');
-    const langEsBtn = document.getElementById('lang-es');
-    
-    if (langEnBtn) langEnBtn.addEventListener('click', () => setLanguage('en'));
-    if (langEsBtn) langEsBtn.addEventListener('click', () => setLanguage('es'));
-
-    lucide.createIcons();
+    // ── Floating hearts ───────────────────────────────────────────
+    const heartsContainer = document.getElementById('hearts-container');
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      const size = Math.random() * 16 + 8;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 4 + 4;
+      const delay = Math.random() * 2;
+      heart.innerHTML = `<svg width="${size}" height="${size * 0.9}" viewBox="0 0 80 72"><path d="M40 68 C20 50, 0 36, 0 20 C0 8, 10 0, 20 0 C28 0, 36 6, 40 14 C44 6, 52 0, 60 0 C70 0, 80 8, 80 20 C80 36, 60 50, 40 68Z" fill="#f47288" opacity="${Math.random() * 0.3 + 0.1}"/></svg>`;
+      heart.style.cssText = `position:absolute;bottom:-20px;left:${left}%;animation:floatHeart ${duration}s ease-in-out ${delay}s infinite;pointer-events:none;`;
+      heartsContainer.appendChild(heart);
+      if (heartsContainer.children.length > 20) heartsContainer.removeChild(heartsContainer.firstChild);
+    }
+    for (let i = 0; i < 12; i++) createFloatingHeart();
+    setInterval(createFloatingHeart, 3000);
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de66238b348a576',t:'MTc3Mzg1OTQxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ </body>
 </html>
